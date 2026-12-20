@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "never-paid"
+version = "0.2.0"
+description = "Use OpenRouter's free models, and never fall back to a paid one."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+keywords = ["openrouter", "free-models", "llm", "agent"]
+
+[project.scripts]
+never-paid = "never_paid:main"
+
+[tool.setuptools]
+py-modules = ["never_paid"]
