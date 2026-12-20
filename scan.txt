@@ -1,0 +1,16 @@
+15 free models
+  google/gemma-4-26b-a4b-it:free                          ctx=262,144    tools
+  google/gemma-4-31b-it:free                              ctx=262,144    tools
+  liquid/lfm-3-1.7b:free                                  ctx=262,144    tools
+  nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free      ctx=256,000    tools
+  nvidia/nemotron-3-ultra-550b-a55b:free                  ctx=1,000,000  tools
+  nvidia/nemotron-3.5-lightning:free                      ctx=1,000,000  tools
+  nvidia/nemotron-3.5-super-vl:free                       ctx=1,000,000  tools
+  openrouter/free                                         ctx=200,000    tools
+  prime-intellect/intellect-4:free                        ctx=1,048,576  tools
+  recursive/flint-v1.1:free                               ctx=262,144    tools
+  scaledown/toolcall-fast:free                            ctx=100,000    tools
+  scaledown/toolcall:free                                 ctx=1,000,000  tools
+  z-ai/glm-5.3:free                                       ctx=1,048,576  tools
+  ~recursive/flint-latest:free                            ctx=262,144    tools
+  ~z-ai/glm-latest:free                                   ctx=1,048,576  tools
