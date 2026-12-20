@@ -32,7 +32,7 @@ SNAPSHOT, PREVIOUS = CACHE / "snapshot.json", CACHE / "previous.json"
 PRICE_FIELDS = ("prompt", "completion", "request", "input_cache_read", "input_cache_write")
 
 
-def _request(url, key=None, payload=None, timeout=30):
+def _request(url, key=None, payload=None, timeout=30, retries=2):
     headers = {"User-Agent": "never-paid/0.2", "Accept": "application/json"}
     if key:
         headers["Authorization"] = "Bearer " + key
@@ -40,9 +40,17 @@ def _request(url, key=None, payload=None, timeout=30):
     if payload is not None:
         headers["Content-Type"] = "application/json"
         data = json.dumps(payload).encode()
-    req = urllib.request.Request(url, headers=headers, data=data)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.load(resp)
+    last = None
+    for attempt in range(retries + 1):
+        try:
+            req = urllib.request.Request(url, headers=headers, data=data)
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return json.load(resp)
+        except urllib.error.HTTPError:
+            raise  # a real answer from the server; retrying won't change it
+        except (urllib.error.URLError, TimeoutError) as exc:
+            last = exc
+    raise last
 
 
 def _zero(value):
@@ -180,22 +188,32 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = parser.add_subparsers(dest="command", required=True)
-    sub.add_parser("scan")
+    p_scan = sub.add_parser("scan"); p_scan.add_argument("--json", action="store_true")
     p_list = sub.add_parser("list"); p_list.add_argument("--tools", action="store_true")
+    p_list.add_argument("--json", action="store_true")
     sub.add_parser("diff")
     p_probe = sub.add_parser("probe"); p_probe.add_argument("model")
     p_cfg = sub.add_parser("config")
     p_cfg.add_argument("--format", choices=["pi", "openclaw", "json"], default="json")
-    sub.add_parser("recommend")
+    p_rec = sub.add_parser("recommend"); p_rec.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
     try:
         if args.command == "scan":
             old, new = load(SNAPSHOT), scan()
-            print_list(new)
-            if old:
-                print("\nChanges:"); print_diff(old, new)
+            if args.json:
+                added, removed = diff(old, new)
+                print(json.dumps({**new, "added": added, "removed": removed},
+                                 indent=2, ensure_ascii=False))
+            else:
+                print_list(new)
+                if old:
+                    print("\nChanges:"); print_diff(old, new)
         elif args.command == "list":
-            print_list(load(SNAPSHOT) or scan(), args.tools)
+            snap = load(SNAPSHOT) or scan()
+            if args.json:
+                print(json.dumps(snap, indent=2, ensure_ascii=False))
+            else:
+                print_list(snap, args.tools)
         elif args.command == "diff":
             new = load(SNAPSHOT)
             if not new:
@@ -211,6 +229,8 @@ def main(argv=None):
             return 0 if ok else 1
         elif args.command == "recommend":
             snap = load(SNAPSHOT) or scan()
+            if args.json:
+                print(json.dumps(recommend(snap), indent=2, ensure_ascii=False)); return 0
             print("Recommended free models for agent use (best first):")
             for i, m in enumerate(recommend(snap)[:10], 1):
                 ctx = f"{m['context_length']:,}" if m["context_length"] else "?"
