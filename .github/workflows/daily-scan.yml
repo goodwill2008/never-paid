@@ -1,0 +1,41 @@
+name: daily free-model scan
+on:
+  schedule:
+    - cron: "48 0 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Scan and publish the free list
+        # No `|| true`: a failed scan should fail loudly, not publish stale data.
+        # Timestamps are stripped so a commit only happens when the model
+        # list itself changes — no empty daily churn.
+        run: |
+          python3 never_paid.py scan > scan-raw.txt
+          python3 never_paid.py recommend > recommend.txt
+          python3 - <<'PY'
+          import json, pathlib
+          snap = json.loads(pathlib.Path.home().joinpath(
+              ".cache/never-paid/snapshot.json").read_text())
+          snap.pop("scanned_at", None)
+          pathlib.Path("free-models.json").write_text(
+              json.dumps(snap, indent=2, ensure_ascii=False) + "\n")
+          lines = pathlib.Path("scan-raw.txt").read_text().splitlines()
+          pathlib.Path("scan.txt").write_text(
+              "\n".join([lines[0].split(" (scanned")[0]] + lines[1:]) + "\n")
+          PY
+          rm scan-raw.txt
+      - name: Commit if the list changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add free-models.json scan.txt recommend.txt
+          git diff --cached --quiet || git commit -m "chore: free-model list changed"
+          git push
