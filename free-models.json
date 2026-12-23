@@ -50,6 +50,12 @@
       "supports_tools": true
     },
     {
+      "id": "particle-ai/particle-1:free",
+      "name": "Particle AI: Particle-1 (free)",
+      "context_length": 1048576,
+      "supports_tools": true
+    },
+    {
       "id": "prime-intellect/intellect-4:free",
       "name": "Prime Intellect: INTELLECT-4 (free)",
       "context_length": 1048576,
@@ -59,12 +65,6 @@
       "id": "recursive/flint-v1.1:free",
       "name": "Recursive: Flint 1.1 (free)",
       "context_length": 262144,
-      "supports_tools": true
-    },
-    {
-      "id": "scaledown/toolcall-fast:free",
-      "name": "ScaleDown: Toolcall Fast (free)",
-      "context_length": 100000,
       "supports_tools": true
     },
     {

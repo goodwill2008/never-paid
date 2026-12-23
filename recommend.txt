@@ -1,13 +1,13 @@
 Recommended free models for agent use (best first):
-   1. prime-intellect/intellect-4:free                        ctx=1,048,576
-   2. z-ai/glm-5.3:free                                       ctx=1,048,576
-   3. nvidia/nemotron-3-ultra-550b-a55b:free                  ctx=1,000,000
-   4. nvidia/nemotron-3.5-lightning:free                      ctx=1,000,000
-   5. nvidia/nemotron-3.5-super-vl:free                       ctx=1,000,000
-   6. google/gemma-4-26b-a4b-it:free                          ctx=262,144
-   7. google/gemma-4-31b-it:free                              ctx=262,144
-   8. liquid/lfm-3-1.7b:free                                  ctx=262,144
-   9. recursive/flint-v1.1:free                               ctx=262,144
-  10. nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free      ctx=256,000
+   1. particle-ai/particle-1:free                             ctx=1,048,576
+   2. prime-intellect/intellect-4:free                        ctx=1,048,576
+   3. z-ai/glm-5.3:free                                       ctx=1,048,576
+   4. nvidia/nemotron-3-ultra-550b-a55b:free                  ctx=1,000,000
+   5. nvidia/nemotron-3.5-lightning:free                      ctx=1,000,000
+   6. nvidia/nemotron-3.5-super-vl:free                       ctx=1,000,000
+   7. google/gemma-4-26b-a4b-it:free                          ctx=262,144
+   8. google/gemma-4-31b-it:free                              ctx=262,144
+   9. liquid/lfm-3-1.7b:free                                  ctx=262,144
+  10. recursive/flint-v1.1:free                               ctx=262,144
 
 Routers/aliases (openrouter/free, ~...) rank low: they can switch models under you without notice.

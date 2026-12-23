@@ -7,9 +7,9 @@
   nvidia/nemotron-3.5-lightning:free                      ctx=1,000,000  tools
   nvidia/nemotron-3.5-super-vl:free                       ctx=1,000,000  tools
   openrouter/free                                         ctx=200,000    tools
+  particle-ai/particle-1:free                             ctx=1,048,576  tools
   prime-intellect/intellect-4:free                        ctx=1,048,576  tools
   recursive/flint-v1.1:free                               ctx=262,144    tools
-  scaledown/toolcall-fast:free                            ctx=100,000    tools
   scaledown/toolcall:free                                 ctx=1,000,000  tools
   z-ai/glm-5.3:free                                       ctx=1,048,576  tools
   ~recursive/flint-latest:free                            ctx=262,144    tools
